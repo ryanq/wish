@@ -1,0 +1,84 @@
+---
+import { getCollection } from 'astro:content';
+
+const items = await getCollection('items');
+
+// Airtable omits empty fields from a record, so build columns from every record.
+const columns = [...new Set(items.flatMap((item) => Object.keys(item.data.fields)))];
+
+function format(value: unknown): string {
+  if (value == null) return '';
+  if (Array.isArray(value)) return value.map(format).join(', ');
+  if (typeof value === 'object') {
+    // Attachments, collaborators and similar objects.
+    const v = value as Record<string, unknown>;
+    return String(v.name ?? v.filename ?? v.email ?? v.url ?? JSON.stringify(v));
+  }
+  return String(value);
+}
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wish</title>
+  </head>
+  <body>
+    <main>
+      <h1>Items</h1>
+      {
+        items.length === 0 ? (
+          <p>No items found.</p>
+        ) : (
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  {columns.map((c) => (
+                    <th scope="col">{c}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {items.map((item) => (
+                  <tr>
+                    {columns.map((c) => (
+                      <td>{format(item.data.fields[c])}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )
+      }
+    </main>
+  </body>
+</html>
+
+<style>
+  body {
+    font-family: system-ui, sans-serif;
+    margin: 0;
+    padding: 2rem;
+    color: #1a1a1a;
+  }
+  .table-wrap {
+    overflow-x: auto;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+  th,
+  td {
+    border-bottom: 1px solid #ddd;
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #f5f5f5;
+  }
+</style>
