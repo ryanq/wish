@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+
+const wishes = await getCollection('wishes');
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+		<link rel="icon" href={`${base}/favicon.ico`} />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>Wish List</title>
+	</head>
+	<body>
+		<h1>Wish List</h1>
+		<ul>
+			{wishes.map((wish) => <li>{wish.data.Name ?? wish.id}</li>)}
+		</ul>
+	</body>
+</html>
