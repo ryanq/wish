@@ -19,5 +19,5 @@ jobs:
       - run: yarn build
         env:
           AIRTABLE_TOKEN: ${{ secrets.AIRTABLE_TOKEN }}
-          AIRTABLE_BASE: ${{ secrets.AIRTABLE_BASE }}
-          AIRTABLE_TABLE: ${{ secrets.AIRTABLE_TABLE }}
+          AIRTABLE_BASE: ${{ vars.AIRTABLE_BASE }}
+          AIRTABLE_TABLE: ${{ vars.AIRTABLE_TABLE }}

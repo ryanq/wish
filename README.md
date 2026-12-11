@@ -18,7 +18,7 @@ yarn dev
 | `AIRTABLE_BASE`  | Airtable base ID (`app…`)                                                      |
 | `AIRTABLE_TABLE` | Name or ID of the wish list table                                              |
 
-Locally these come from `.env` or the shell. In GitHub Actions they come from repository secrets of the same names.
+Locally these come from `.env` or the shell. In GitHub Actions, `AIRTABLE_TOKEN` comes from a repository secret and `AIRTABLE_BASE` / `AIRTABLE_TABLE` from repository variables of the same names.
 
 ## Commands
 
