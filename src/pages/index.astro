@@ -17,7 +17,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 	<body>
 		<h1>Wish List</h1>
 		<ul>
-			{wishes.map((wish) => <li>{wish.data.Name ?? wish.id}</li>)}
+			{wishes.map((wish) => <li>{wish.data.name ?? wish.id}</li>)}
 		</ul>
 	</body>
 </html>
