@@ -33,4 +33,4 @@ Locally these come from `.env` or the shell. In GitHub Actions, `AIRTABLE_TOKEN`
 
 `.github/workflows/build.yml` builds every pull request and every push to a branch other than `main`, and uploads the built site (`dist/`) as a `dist` artifact on the workflow run, kept for 14 days.
 
-`.github/workflows/deploy.yml` builds and publishes the site to GitHub Pages on every push to `main`. It can also be run by hand from the Actions tab (**Deploy → Run workflow**), for example to pick up Airtable changes without a new commit.
+`.github/workflows/deploy.yml` builds and publishes the site to GitHub Pages on every push to `main` and once a day at 10:23 UTC, so Airtable changes go live without a new commit. It can also be run by hand from the Actions tab (**Deploy → Run workflow**) to publish Airtable changes right away.

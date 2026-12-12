@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - main
+  schedule:
+    # Daily at 10:23 UTC, to pick up Airtable changes without a commit
+    - cron: '23 10 * * *'
   workflow_dispatch:
 
 permissions:
