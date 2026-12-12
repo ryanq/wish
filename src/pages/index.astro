@@ -15,19 +15,26 @@ const wishes = allWishes.filter((wish) => !hasParent(wish));
 
 const EVERYTHING_ELSE = 'Everything Else';
 
-// Group wishes by their category (a single select), in alphabetical order,
-// with items that have no category in an "Everything Else" group at the end.
+// Categories shown first, in this order. Any other categories follow alphabetically.
+const PINNED_CATEGORIES = ['Fun', 'Books', 'Apparel'];
+
+// Group wishes by their category (a single select): pinned categories first,
+// then the rest alphabetically, with items that have no category in an
+// "Everything Else" group at the end.
 const groups = new Map<string, typeof wishes>();
 for (const wish of wishes) {
 	const category = wish.data.category || EVERYTHING_ELSE;
 	if (!groups.has(category)) groups.set(category, []);
 	groups.get(category)!.push(wish);
 }
-const categories = [...groups.keys()].sort((a, b) => {
-	if (a === EVERYTHING_ELSE) return 1;
-	if (b === EVERYTHING_ELSE) return -1;
-	return a.localeCompare(b);
-});
+const rank = (category: string) => {
+	if (category === EVERYTHING_ELSE) return PINNED_CATEGORIES.length + 1;
+	const pinned = PINNED_CATEGORIES.indexOf(category);
+	return pinned === -1 ? PINNED_CATEGORIES.length : pinned;
+};
+const categories = [...groups.keys()].sort(
+	(a, b) => rank(a) - rank(b) || a.localeCompare(b),
+);
 ---
 
 <html lang="en">
