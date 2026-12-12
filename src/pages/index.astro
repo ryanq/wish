@@ -4,18 +4,19 @@ import { getCollection } from 'astro:content';
 const wishes = await getCollection('wishes');
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-const UNCATEGORIZED = 'Uncategorized';
+const EVERYTHING_ELSE = 'Everything Else';
 
-// Group wishes by category, in alphabetical order, with uncategorized items last.
+// Group wishes by their category (a single select), in alphabetical order,
+// with items that have no category in an "Everything Else" group at the end.
 const groups = new Map<string, typeof wishes>();
 for (const wish of wishes) {
-	const category = String(wish.data.category ?? '').trim() || UNCATEGORIZED;
+	const category = wish.data.category || EVERYTHING_ELSE;
 	if (!groups.has(category)) groups.set(category, []);
 	groups.get(category)!.push(wish);
 }
 const categories = [...groups.keys()].sort((a, b) => {
-	if (a === UNCATEGORIZED) return 1;
-	if (b === UNCATEGORIZED) return -1;
+	if (a === EVERYTHING_ELSE) return 1;
+	if (b === EVERYTHING_ELSE) return -1;
 	return a.localeCompare(b);
 });
 ---
