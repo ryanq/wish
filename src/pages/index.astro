@@ -1,17 +1,36 @@
 ---
 import { getCollection } from 'astro:content';
+import Item from '../components/Item.astro';
 
-const allWishes = await getCollection('wishes');
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+// Received items stay on the list (crossed out) for two months after
+// `date_received`, then drop off. The site is static, so "now" is build time.
+const cutoff = new Date();
+cutoff.setMonth(cutoff.getMonth() - 2);
+const isStale = (wish: { data: Record<string, any> }) =>
+	wish.data.received === true &&
+	!!wish.data.date_received &&
+	new Date(wish.data.date_received) < cutoff;
+
+const allWishes = (await getCollection('wishes')).filter((wish) => !isStale(wish));
 
 // `parent` is a linked-record field: Airtable sends it as an array of record IDs,
 // and leaves it out when empty. Items with a parent are rendered under that parent,
 // so only items without one belong in the top-level list.
-const hasParent = (wish: (typeof allWishes)[number]) => {
+const parentsOf = (wish: (typeof allWishes)[number]): string[] => {
 	const parent = wish.data.parent;
-	return Array.isArray(parent) && parent.length > 0;
+	return Array.isArray(parent) ? parent : [];
 };
-const wishes = allWishes.filter((wish) => !hasParent(wish));
+const wishes = allWishes.filter((wish) => parentsOf(wish).length === 0);
+
+const children = new Map<string, typeof allWishes>();
+for (const wish of allWishes) {
+	for (const parentId of parentsOf(wish)) {
+		if (!children.has(parentId)) children.set(parentId, []);
+		children.get(parentId)!.push(wish);
+	}
+}
 
 const EVERYTHING_ELSE = 'Everything Else';
 
@@ -54,9 +73,22 @@ const categories = [...groups.keys()].sort(
 					<h2>{category}</h2>
 					<ul>
 						{groups.get(category)!.map((wish) => {
-							const content = wish.data.content ?? wish.id;
-							const link = wish.data.link;
-							return <li>{link ? <a href={link}>{content}</a> : content}</li>;
+							const kids = children.get(wish.id) ?? [];
+							return (
+								<li>
+									<Item wish={wish} />
+									{kids.length > 0 && (
+										<div>
+											{kids.map((kid, i) => (
+												<>
+													{i > 0 && ', '}
+													<Item wish={kid} />
+												</>
+											))}
+										</div>
+									)}
+								</li>
+							);
 						})}
 					</ul>
 				</section>

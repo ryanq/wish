@@ -1,0 +1,22 @@
+---
+// One wish list item: its `content`, linked when it has a `link`,
+// and crossed out once it has been received.
+interface Props {
+	wish: { id: string; data: Record<string, any> };
+}
+
+const { wish } = Astro.props;
+const content = wish.data.content ?? wish.id;
+const link = wish.data.link;
+const received = wish.data.received === true;
+---
+
+{
+	received ? (
+		<s>{link ? <a href={link}>{content}</a> : content}</s>
+	) : link ? (
+		<a href={link}>{content}</a>
+	) : (
+		content
+	)
+}
