@@ -12,21 +12,22 @@ yarn dev
 
 ## Environment
 
-| Variable         | Description                                                                    |
-| ---------------- | ------------------------------------------------------------------------------ |
+| Variable         | Description                                                                   |
+| ---------------- | ----------------------------------------------------------------------------- |
 | `AIRTABLE_TOKEN` | Personal access token with `data.records:read` and `schema.bases:read` scopes |
-| `AIRTABLE_BASE`  | Airtable base ID (`app…`)                                                      |
-| `AIRTABLE_TABLE` | Name or ID of the wish list table                                              |
+| `AIRTABLE_BASE`  | Airtable base ID (`app…`)                                                     |
+| `AIRTABLE_TABLE` | Name or ID of the wish list table                                             |
 
 Locally these come from `.env` or the shell. In GitHub Actions, `AIRTABLE_TOKEN` comes from a repository secret and `AIRTABLE_BASE` / `AIRTABLE_TABLE` from repository variables of the same names.
 
 ## Commands
 
-| Command        | Action                               |
-| -------------- | ------------------------------------ |
-| `yarn dev`     | Start the dev server                 |
-| `yarn build`   | Build the site to `./dist/`          |
-| `yarn preview` | Preview the build locally            |
+| Command        | Action                         |
+| -------------- | ------------------------------ |
+| `yarn dev`     | Start the dev server           |
+| `yarn build`   | Build the site to `./dist/`    |
+| `yarn preview` | Preview the build locally      |
+| `yarn format`  | Format all files with Prettier |
 
 ## CI
 
