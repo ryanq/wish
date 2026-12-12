@@ -6,8 +6,10 @@ interface Props {
 }
 
 const { wish } = Astro.props;
-const content = wish.data.content ?? wish.id;
-const link = wish.data.link;
+// Airtable long-text fields often end in a newline, which would render as a
+// space (underlined, inside a link) before the separator that follows.
+const content = wish.data.content?.trim() || wish.id;
+const link = wish.data.link?.trim();
 const received = wish.data.received === true;
 ---
 
