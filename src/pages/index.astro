@@ -32,6 +32,13 @@ for (const wish of allWishes) {
 	}
 }
 
+// Text before item `i` of `count` in an English list: "A", "A and B", "A, B, and C".
+const separator = (i: number, count: number) => {
+	if (i === 0) return '';
+	if (count === 2) return ' and ';
+	return i === count - 1 ? ', and ' : ', ';
+};
+
 const EVERYTHING_ELSE = 'Everything Else';
 
 // Categories shown first, in this order. Any other categories follow alphabetically.
@@ -81,7 +88,7 @@ const categories = [...groups.keys()].sort(
 										<div>
 											{kids.map((kid, i) => (
 												<>
-													{i > 0 && ', '}
+													{separator(i, kids.length)}
 													<Item wish={kid} />
 												</>
 											))}
