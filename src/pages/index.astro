@@ -3,6 +3,21 @@ import { getCollection } from 'astro:content';
 
 const wishes = await getCollection('wishes');
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const UNCATEGORIZED = 'Uncategorized';
+
+// Group wishes by category, in alphabetical order, with uncategorized items last.
+const groups = new Map<string, typeof wishes>();
+for (const wish of wishes) {
+	const category = String(wish.data.category ?? '').trim() || UNCATEGORIZED;
+	if (!groups.has(category)) groups.set(category, []);
+	groups.get(category)!.push(wish);
+}
+const categories = [...groups.keys()].sort((a, b) => {
+	if (a === UNCATEGORIZED) return 1;
+	if (b === UNCATEGORIZED) return -1;
+	return a.localeCompare(b);
+});
 ---
 
 <html lang="en">
@@ -16,8 +31,17 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 	</head>
 	<body>
 		<h1>Wish List</h1>
-		<ul>
-			{wishes.map((wish) => <li>{wish.data.name ?? wish.id}</li>)}
-		</ul>
+		{
+			categories.map((category) => (
+				<section>
+					<h2>{category}</h2>
+					<ul>
+						{groups.get(category)!.map((wish) => (
+							<li>{wish.data.name ?? wish.id}</li>
+						))}
+					</ul>
+				</section>
+			))
+		}
 	</body>
 </html>
