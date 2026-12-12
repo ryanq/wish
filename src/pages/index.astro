@@ -1,8 +1,17 @@
 ---
 import { getCollection } from 'astro:content';
 
-const wishes = await getCollection('wishes');
+const allWishes = await getCollection('wishes');
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+// `parent` is a linked-record field: Airtable sends it as an array of record IDs,
+// and leaves it out when empty. Items with a parent are rendered under that parent,
+// so only items without one belong in the top-level list.
+const hasParent = (wish: (typeof allWishes)[number]) => {
+	const parent = wish.data.parent;
+	return Array.isArray(parent) && parent.length > 0;
+};
+const wishes = allWishes.filter((wish) => !hasParent(wish));
 
 const EVERYTHING_ELSE = 'Everything Else';
 
