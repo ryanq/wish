@@ -53,9 +53,11 @@ const categories = [...groups.keys()].sort(
 				<section>
 					<h2>{category}</h2>
 					<ul>
-						{groups.get(category)!.map((wish) => (
-							<li>{wish.data.name ?? wish.id}</li>
-						))}
+						{groups.get(category)!.map((wish) => {
+							const content = wish.data.content ?? wish.id;
+							const link = wish.data.link;
+							return <li>{link ? <a href={link}>{content}</a> : content}</li>;
+						})}
 					</ul>
 				</section>
 			))
