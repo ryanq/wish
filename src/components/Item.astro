@@ -1,0 +1,16 @@
+---
+// One wish list item: its `content`, linked when it has a `link`.
+// Received items are crossed out and never linked.
+interface Props {
+	wish: { id: string; data: Record<string, any> };
+}
+
+const { wish } = Astro.props;
+// Airtable long-text fields often end in a newline, which would render as a
+// space (underlined, inside a link) before the separator that follows.
+const content = wish.data.content?.trim() || wish.id;
+const link = wish.data.link?.trim();
+const received = wish.data.received === true;
+---
+
+{received ? <s>{content}</s> : link ? <a href={link}>{content}</a> : content}
